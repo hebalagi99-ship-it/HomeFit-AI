@@ -1,0 +1,14 @@
+NF3001 · NF3002 API 키와 화면 오류 점검
+
+- 백엔드·프론트엔드·테스트 소스와 제출 후보 텍스트 59개 비교
+- 실제 GMS 키, Kakao REST 키, 식약처 서비스 키의 값과 URL 인코딩 형태 일치 0건
+- .gitignore의 .env 항목 확인
+- 화면 증빙은 10_Tool_실패_안내.png 및 11_API_키_누락_안내.png
+- Kakao JavaScript SDK 공개 키는 브라우저 도메인 등록으로 사용하는 별도 키
+
+Git 무시 규칙 확인
+
+- 임시 Git 저장소에 이 프로젝트의 .gitignore만 복사한 뒤 git check-ignore를 실행했습니다.
+- .env와 .env.local, .env.production, homefit.sqlite3, homefit.sqlite3-wal은 제외 대상으로 확인했습니다.
+- .env.example은 규칙의 예외입니다. 키 값 없이 변수 이름을 담는 용도로 사용할 수 있습니다.
+- 작업 폴더에는 .git이 없어 실제 제출 저장소의 추적 여부는 확인할 수 없습니다. 제출 저장소에서 git ls-files -- .env로 확인할 수 있습니다.

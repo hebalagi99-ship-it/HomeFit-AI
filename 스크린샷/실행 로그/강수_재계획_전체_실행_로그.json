@@ -1,0 +1,311 @@
+[
+  {
+    "id": 18,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "37a97f3e71774f39bdada53d82f352f6",
+    "sequence": 1,
+    "event_type": "DECISION_MADE",
+    "stage": null,
+    "tool": null,
+    "data": {
+      "by": "rules",
+      "reason": "요청의 날짜와 시각을 서울 시간으로 해석했어요.",
+      "has_date": true,
+      "has_start": true
+    },
+    "elapsed_ms": null,
+    "occurred_at": "2026-11-20T07:34:10.477960Z"
+  },
+  {
+    "id": 19,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "37a97f3e71774f39bdada53d82f352f6",
+    "sequence": 2,
+    "event_type": "NODE_STARTED",
+    "stage": "plan",
+    "tool": null,
+    "data": {},
+    "elapsed_ms": null,
+    "occurred_at": "2026-11-20T07:34:10.483967Z"
+  },
+  {
+    "id": 20,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "37a97f3e71774f39bdada53d82f352f6",
+    "sequence": 3,
+    "event_type": "TOOL_PLAN_READY",
+    "stage": "plan",
+    "tool": null,
+    "data": {
+      "steps": [
+        {
+          "tool": "get_weather",
+          "arguments": {
+            "start_at": "2026-11-21T00:00:00+09:00",
+            "end_at": "2026-11-21T10:48:00+09:00"
+          },
+          "after": [],
+          "when": "허용 시간 안에 코스를 완주할 수 있을 때"
+        },
+        {
+          "tool": "search_exercises",
+          "arguments": {
+            "equipment_id": 3
+          },
+          "after": [],
+          "when": "강수·노면 위험 또는 시간 초과로 실내 대안이 필요할 때"
+        },
+        {
+          "tool": "get_exercise_details",
+          "arguments": {
+            "exercise_id": "검색 결과의 미검증 ID"
+          },
+          "after": [
+            "search_exercises"
+          ],
+          "when": "확인할 실내 후보가 있을 때"
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "occurred_at": "2026-11-20T07:34:10.483967Z"
+  },
+  {
+    "id": 21,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "37a97f3e71774f39bdada53d82f352f6",
+    "sequence": 4,
+    "event_type": "NODE_FINISHED",
+    "stage": "plan",
+    "tool": null,
+    "data": {},
+    "elapsed_ms": 0,
+    "occurred_at": "2026-11-20T07:34:10.483967Z"
+  },
+  {
+    "id": 22,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "37a97f3e71774f39bdada53d82f352f6",
+    "sequence": 5,
+    "event_type": "NODE_STARTED",
+    "stage": "evaluate",
+    "tool": null,
+    "data": {},
+    "elapsed_ms": null,
+    "occurred_at": "2026-11-20T07:34:10.483967Z"
+  },
+  {
+    "id": 23,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "37a97f3e71774f39bdada53d82f352f6",
+    "sequence": 6,
+    "event_type": "TOOL_CALLED",
+    "stage": "evaluate",
+    "tool": "get_weather",
+    "data": {
+      "start_at": "2026-11-21T00:00:00+09:00",
+      "end_at": "2026-11-21T10:48:00+09:00"
+    },
+    "elapsed_ms": null,
+    "occurred_at": "2026-11-20T07:34:10.484967Z"
+  },
+  {
+    "id": 24,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "37a97f3e71774f39bdada53d82f352f6",
+    "sequence": 7,
+    "event_type": "TOOL_RESULT",
+    "stage": "evaluate",
+    "tool": "get_weather",
+    "data": {
+      "ok": true,
+      "coverage_complete": true,
+      "rain_probability_pct": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        80,
+        80,
+        80
+      ]
+    },
+    "elapsed_ms": 0,
+    "occurred_at": "2026-11-20T07:34:10.484967Z"
+  },
+  {
+    "id": 25,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "37a97f3e71774f39bdada53d82f352f6",
+    "sequence": 8,
+    "event_type": "NODE_FINISHED",
+    "stage": "evaluate",
+    "tool": null,
+    "data": {},
+    "elapsed_ms": 0,
+    "occurred_at": "2026-11-20T07:34:10.484967Z"
+  },
+  {
+    "id": 26,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "37a97f3e71774f39bdada53d82f352f6",
+    "sequence": 9,
+    "event_type": "NODE_STARTED",
+    "stage": "replan",
+    "tool": null,
+    "data": {},
+    "elapsed_ms": null,
+    "occurred_at": "2026-11-20T07:34:10.484967Z"
+  },
+  {
+    "id": 27,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "37a97f3e71774f39bdada53d82f352f6",
+    "sequence": 10,
+    "event_type": "REPLAN_TRIGGERED",
+    "stage": "replan",
+    "tool": null,
+    "data": {
+      "attempt": 1,
+      "reason": "운동 시간대에 강수가 예상돼요."
+    },
+    "elapsed_ms": null,
+    "occurred_at": "2026-11-20T07:34:10.484967Z"
+  },
+  {
+    "id": 28,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "37a97f3e71774f39bdada53d82f352f6",
+    "sequence": 11,
+    "event_type": "TOOL_CALLED",
+    "stage": "replan",
+    "tool": "search_exercises",
+    "data": {
+      "category_id": 9,
+      "equipment_id": 3,
+      "has_keyword": false
+    },
+    "elapsed_ms": null,
+    "occurred_at": "2026-11-20T07:34:10.484967Z"
+  },
+  {
+    "id": 29,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "37a97f3e71774f39bdada53d82f352f6",
+    "sequence": 12,
+    "event_type": "TOOL_RESULT",
+    "stage": "replan",
+    "tool": "search_exercises",
+    "data": {
+      "ok": true,
+      "exercise_ids": [
+        203
+      ]
+    },
+    "elapsed_ms": 0,
+    "occurred_at": "2026-11-20T07:34:10.484967Z"
+  },
+  {
+    "id": 30,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "37a97f3e71774f39bdada53d82f352f6",
+    "sequence": 13,
+    "event_type": "TOOL_CALLED",
+    "stage": "replan",
+    "tool": "get_exercise_details",
+    "data": {
+      "exercise_id": 203
+    },
+    "elapsed_ms": null,
+    "occurred_at": "2026-11-20T07:34:10.484967Z"
+  },
+  {
+    "id": 31,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "37a97f3e71774f39bdada53d82f352f6",
+    "sequence": 14,
+    "event_type": "TOOL_RESULT",
+    "stage": "replan",
+    "tool": "get_exercise_details",
+    "data": {
+      "ok": true,
+      "exercise_id": 203
+    },
+    "elapsed_ms": 0,
+    "occurred_at": "2026-11-20T07:34:10.484967Z"
+  },
+  {
+    "id": 32,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "37a97f3e71774f39bdada53d82f352f6",
+    "sequence": 15,
+    "event_type": "DECISION_MADE",
+    "stage": "replan",
+    "tool": null,
+    "data": {
+      "by": "rules",
+      "exercise_id": 203,
+      "decision": "eligible",
+      "reason": "장비 목록과 수행 설명에서 보유 장비 조건을 확인했어요."
+    },
+    "elapsed_ms": null,
+    "occurred_at": "2026-11-20T07:34:10.484967Z"
+  },
+  {
+    "id": 33,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "37a97f3e71774f39bdada53d82f352f6",
+    "sequence": 16,
+    "event_type": "NODE_FINISHED",
+    "stage": "replan",
+    "tool": null,
+    "data": {},
+    "elapsed_ms": 0,
+    "occurred_at": "2026-11-20T07:34:10.484967Z"
+  },
+  {
+    "id": 34,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "37a97f3e71774f39bdada53d82f352f6",
+    "sequence": 17,
+    "event_type": "NODE_STARTED",
+    "stage": "respond",
+    "tool": null,
+    "data": {},
+    "elapsed_ms": null,
+    "occurred_at": "2026-11-20T07:34:10.484967Z"
+  },
+  {
+    "id": 35,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "37a97f3e71774f39bdada53d82f352f6",
+    "sequence": 18,
+    "event_type": "DECISION_MADE",
+    "stage": "respond",
+    "tool": null,
+    "data": {
+      "by": "rules",
+      "decision": "replanned",
+      "reason": "운동 시간대에 강수가 예상돼요."
+    },
+    "elapsed_ms": null,
+    "occurred_at": "2026-11-20T07:34:10.484967Z"
+  },
+  {
+    "id": 36,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "37a97f3e71774f39bdada53d82f352f6",
+    "sequence": 19,
+    "event_type": "NODE_FINISHED",
+    "stage": "respond",
+    "tool": null,
+    "data": {},
+    "elapsed_ms": 0,
+    "occurred_at": "2026-11-20T07:34:10.484967Z"
+  }
+]

@@ -1,0 +1,262 @@
+[
+  {
+    "id": 1,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "c6267e41cd0141bbad87ef310ecf1625",
+    "sequence": 1,
+    "event_type": "DECISION_MADE",
+    "stage": null,
+    "tool": null,
+    "data": {
+      "by": "rules",
+      "reason": "요청의 날짜와 시각을 서울 시간으로 해석했어요.",
+      "has_date": true,
+      "has_start": true
+    },
+    "elapsed_ms": null,
+    "occurred_at": "2026-11-20T07:34:04.089393Z"
+  },
+  {
+    "id": 2,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "c6267e41cd0141bbad87ef310ecf1625",
+    "sequence": 2,
+    "event_type": "NODE_STARTED",
+    "stage": "analyze",
+    "tool": null,
+    "data": {},
+    "elapsed_ms": null,
+    "occurred_at": "2026-11-20T07:34:04.979325Z"
+  },
+  {
+    "id": 3,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "c6267e41cd0141bbad87ef310ecf1625",
+    "sequence": 3,
+    "event_type": "NODE_FINISHED",
+    "stage": "analyze",
+    "tool": null,
+    "data": {},
+    "elapsed_ms": 0,
+    "occurred_at": "2026-11-20T07:34:04.979325Z"
+  },
+  {
+    "id": 4,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "c6267e41cd0141bbad87ef310ecf1625",
+    "sequence": 4,
+    "event_type": "NODE_STARTED",
+    "stage": "plan",
+    "tool": null,
+    "data": {},
+    "elapsed_ms": null,
+    "occurred_at": "2026-11-20T07:34:04.979325Z"
+  },
+  {
+    "id": 5,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "c6267e41cd0141bbad87ef310ecf1625",
+    "sequence": 5,
+    "event_type": "DECISION_MADE",
+    "stage": "plan",
+    "tool": null,
+    "data": {
+      "by": "llm",
+      "intent": "home",
+      "decision": "search_exercises",
+      "reason": "모델이 운동 조건에 맞는 후보 조회를 선택했어요.",
+      "category_id": 9,
+      "equipment_id": 3,
+      "has_keyword": true
+    },
+    "elapsed_ms": null,
+    "occurred_at": "2026-11-20T07:34:07.767395Z"
+  },
+  {
+    "id": 6,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "c6267e41cd0141bbad87ef310ecf1625",
+    "sequence": 6,
+    "event_type": "TOOL_PLAN_READY",
+    "stage": "plan",
+    "tool": null,
+    "data": {
+      "steps": [
+        {
+          "tool": "search_exercises",
+          "arguments": {
+            "query": "Dumbbell Goblet Squat",
+            "category_id": 9,
+            "equipment_id": 3,
+            "limit": 5,
+            "offset": 0
+          },
+          "after": [],
+          "when": "시간 예산 안에서 새 후보가 필요할 때"
+        },
+        {
+          "tool": "get_exercise_details",
+          "arguments": {
+            "exercise_id": "검색 결과의 미검증 ID",
+            "retained_ids": []
+          },
+          "after": [
+            "search_exercises"
+          ],
+          "when": "이전에 상세 조회하지 않은 후보가 있을 때"
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "occurred_at": "2026-11-20T07:34:07.767395Z"
+  },
+  {
+    "id": 7,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "c6267e41cd0141bbad87ef310ecf1625",
+    "sequence": 7,
+    "event_type": "NODE_FINISHED",
+    "stage": "plan",
+    "tool": null,
+    "data": {},
+    "elapsed_ms": 2797,
+    "occurred_at": "2026-11-20T07:34:07.767395Z"
+  },
+  {
+    "id": 8,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "c6267e41cd0141bbad87ef310ecf1625",
+    "sequence": 8,
+    "event_type": "NODE_STARTED",
+    "stage": "execute_tools",
+    "tool": null,
+    "data": {},
+    "elapsed_ms": null,
+    "occurred_at": "2026-11-20T07:34:07.768395Z"
+  },
+  {
+    "id": 9,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "c6267e41cd0141bbad87ef310ecf1625",
+    "sequence": 9,
+    "event_type": "TOOL_CALLED",
+    "stage": "execute_tools",
+    "tool": "search_exercises",
+    "data": {
+      "category_id": 9,
+      "equipment_id": 3,
+      "limit": 5,
+      "offset": 0,
+      "has_keyword": true
+    },
+    "elapsed_ms": null,
+    "occurred_at": "2026-11-20T07:34:07.768395Z"
+  },
+  {
+    "id": 10,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "c6267e41cd0141bbad87ef310ecf1625",
+    "sequence": 10,
+    "event_type": "TOOL_RESULT",
+    "stage": "execute_tools",
+    "tool": "search_exercises",
+    "data": {
+      "ok": true,
+      "exercise_ids": [
+        203
+      ],
+      "total_count": 1
+    },
+    "elapsed_ms": 1094,
+    "occurred_at": "2026-11-20T07:34:08.864138Z"
+  },
+  {
+    "id": 11,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "c6267e41cd0141bbad87ef310ecf1625",
+    "sequence": 11,
+    "event_type": "TOOL_CALLED",
+    "stage": "execute_tools",
+    "tool": "get_exercise_details",
+    "data": {
+      "exercise_id": 203
+    },
+    "elapsed_ms": null,
+    "occurred_at": "2026-11-20T07:34:08.864138Z"
+  },
+  {
+    "id": 12,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "c6267e41cd0141bbad87ef310ecf1625",
+    "sequence": 12,
+    "event_type": "TOOL_RESULT",
+    "stage": "execute_tools",
+    "tool": "get_exercise_details",
+    "data": {
+      "ok": true,
+      "exercise_id": 203
+    },
+    "elapsed_ms": 1094,
+    "occurred_at": "2026-11-20T07:34:09.964684Z"
+  },
+  {
+    "id": 13,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "c6267e41cd0141bbad87ef310ecf1625",
+    "sequence": 13,
+    "event_type": "NODE_FINISHED",
+    "stage": "execute_tools",
+    "tool": null,
+    "data": {},
+    "elapsed_ms": 2188,
+    "occurred_at": "2026-11-20T07:34:09.964684Z"
+  },
+  {
+    "id": 14,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "c6267e41cd0141bbad87ef310ecf1625",
+    "sequence": 14,
+    "event_type": "NODE_STARTED",
+    "stage": "validate",
+    "tool": null,
+    "data": {},
+    "elapsed_ms": null,
+    "occurred_at": "2026-11-20T07:34:09.964684Z"
+  },
+  {
+    "id": 15,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "c6267e41cd0141bbad87ef310ecf1625",
+    "sequence": 15,
+    "event_type": "NODE_FINISHED",
+    "stage": "validate",
+    "tool": null,
+    "data": {},
+    "elapsed_ms": 15,
+    "occurred_at": "2026-11-20T07:34:09.965722Z"
+  },
+  {
+    "id": 16,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "c6267e41cd0141bbad87ef310ecf1625",
+    "sequence": 16,
+    "event_type": "NODE_STARTED",
+    "stage": "respond",
+    "tool": null,
+    "data": {},
+    "elapsed_ms": null,
+    "occurred_at": "2026-11-20T07:34:09.965722Z"
+  },
+  {
+    "id": 17,
+    "session_id": "f48846ae-69b2-4a46-a736-4b9d421c127a",
+    "execution_id": "c6267e41cd0141bbad87ef310ecf1625",
+    "sequence": 17,
+    "event_type": "NODE_FINISHED",
+    "stage": "respond",
+    "tool": null,
+    "data": {},
+    "elapsed_ms": 0,
+    "occurred_at": "2026-11-20T07:34:09.965722Z"
+  }
+]

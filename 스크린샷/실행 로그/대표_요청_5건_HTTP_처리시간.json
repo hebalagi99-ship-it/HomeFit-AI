@@ -1,0 +1,37 @@
+{
+  "정상 홈트": {
+    "http_elapsed_ms": 7292,
+    "status": "proposed",
+    "tool_calls": 2,
+    "replans": 0,
+    "mode": "실제 GMS·wger"
+  },
+  "강수 재계획": {
+    "http_elapsed_ms": 20,
+    "status": "replanned",
+    "tool_calls": 3,
+    "replans": 1,
+    "mode": "검증용 응답"
+  },
+  "3회 상한": {
+    "http_elapsed_ms": 20,
+    "status": "unavailable",
+    "tool_calls": 7,
+    "replans": 3,
+    "mode": "검증용 응답"
+  },
+  "Tool 실패": {
+    "http_elapsed_ms": 19,
+    "status": "weather_unknown",
+    "tool_calls": 2,
+    "replans": 0,
+    "mode": "검증용 응답"
+  },
+  "인사": {
+    "http_elapsed_ms": 29,
+    "status": "answered",
+    "tool_calls": 0,
+    "replans": 0,
+    "mode": "검증용 응답"
+  }
+}
